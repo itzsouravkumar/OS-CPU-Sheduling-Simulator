@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPU Scheduling Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CPU Scheduling Simulator</h1>
+      <p class="subtitle">Interactive Process Management System</p>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Processes</span>
+        <span class="stat-value" id="totalProcesses">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Time Elapsed</span>
+        <span class="stat-value" id="currentTime">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Completed</span>
+        <span class="stat-value" id="completedProcesses">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">CPU Utilization</span>
+        <span class="stat-value" id="efficiency">0%</span>
+      </div>
+    </div>
+
+    <div class="control-panel">
+      <div class="input-group">
+        <input type="text" id="processName" placeholder="Process Name" />
+        <input type="number" id="burstTime" placeholder="Burst Time" min="1" />
+        <input type="number" id="priority" placeholder="Priority" min="1" />
+      </div>
+      <div class="button-group">
+        <button onclick="addProcess()" class="btn btn-primary">Add Process</button>
+        <button onclick="deleteProcess()" class="btn btn-secondary">Remove Last</button>
+      </div>
+      <div class="algorithm-group">
+        <select id="algorithm">
+          <option value="fcfs">First Come First Served</option>
+          <option value="sjf">Shortest Job First</option>
+          <option value="priority">Priority Scheduling</option>
+          <option value="rr">Round Robin</option>
+        </select>
+        <input type="number" id="timeQuantum" placeholder="Time Quantum" min="1" />
+      </div>
+      <div class="action-group">
+        <button onclick="startSimulation()" class="btn btn-start">Start Simulation</button>
+        <button onclick="pauseResume()" id="pauseBtn" class="btn btn-pause">Pause</button>
+        <button onclick="resetSimulation()" class="btn btn-reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="panel process-panel">
+        <h2>Process Queue</h2>
+        <div class="process-container">
+          <ul id="processList" class="process-list"></ul>
+        </div>
+      </div>
+
+      <div class="panel cpu-panel">
+        <h2>CPU Status</h2>
+        <div id="cpu" class="cpu-display">
+          <div class="cpu-status">Idle</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel logs-panel">
+      <h2>Execution Log</h2>
+      <div id="logBox" class="log-container"></div>
+    </div>
+
+    <div class="panel report-panel">
+      <h2>Performance Metrics</h2>
+      <div id="reportBox" class="report-container"></div>
+    </div>
+
+    <div class="panel gantt-panel">
+      <h2>Gantt Chart</h2>
+      <div id="ganttBox" class="gantt-wrapper"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
