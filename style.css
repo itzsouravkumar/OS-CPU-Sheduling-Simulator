@@ -446,6 +446,25 @@ input::placeholder {
   border-left-color: var(--primary);
 }
 
+footer {
+  text-align: center;
+  padding: 20px 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+
+footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
 @keyframes slideIn {
   from {
     transform: translateX(400px);
